@@ -1,0 +1,187 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700&display=swap');
+
+body {
+    margin: 0;
+    padding: 0;
+    /* Dark, sleek background */
+    background-color: #1a1a1a;
+    font-family: 'Montserrat', sans-serif;
+    min-height: 100vh;
+    color: #fff;
+    /* Default text color to white for contrast */
+}
+
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 60px;
+    padding: 60px 0;
+}
+
+.style-section {
+    width: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    /* Optional: subtle separation between sections if desired, or keep clean */
+}
+
+.style-title {
+    color: #f1f1f1;
+    margin-bottom: 40px;
+    font-weight: 700;
+    font-size: 2rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    position: relative;
+}
+
+.style-title::after {
+    content: '';
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: linear-gradient(90deg, #ff8a00, #e52e71);
+    margin: 10px auto 0;
+    border-radius: 2px;
+}
+
+.social-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    /* Adding a subtle glassmorphism effect container behind the buttons */
+    background: rgba(255, 255, 255, 0.05);
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+    backdrop-filter: blur(4px);
+    -webkit-backdrop-filter: blur(4px);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+/* =========================================
+   Style 1 Specific CSS (Formerly 1.css)
+   ========================================= */
+
+.style-1 .btn {
+    text-decoration: none;
+    display: inline-block;
+    width: 92px;
+    height: 92px;
+    background: #ecf0f1;
+    margin: 9px;
+    border-radius: 27%;
+    box-shadow: 0 5px 15px -5px #00000070;
+    color: #e74c3c;
+    position: relative;
+    overflow: hidden;
+    /* Centering the icon */
+    text-align: center;
+}
+
+.style-1 .btn i {
+    font-size: 35px;
+    line-height: 92px;
+    transition: 220ms linear;
+}
+
+.style-1 .btn:hover i {
+    transform: scale(1.3);
+    color: #ecf0f1;
+    position: relative;
+    /* Ensure it stays above the pseudo-element if needed, though z-index is better */
+    z-index: 2;
+}
+
+.style-1 .btn::before {
+    content: "";
+    position: absolute;
+    height: 120%;
+    width: 120%;
+    background: linear-gradient(45deg, #e74c3c, #fbc531);
+    transform: rotate(45deg);
+    left: -110%;
+    top: 90%;
+    z-index: 1;
+}
+
+.style-1 .btn:hover::before {
+    animation: aaa 1300ms 1 forwards;
+    /* Added forwards to keep state if desired, mostly for smooth feel */
+    top: -10%;
+    left: -10%;
+}
+
+@keyframes aaa {
+    0% {
+        left: -110%;
+        top: 90%;
+    }
+
+    50% {
+        left: 10%;
+        top: -30%;
+    }
+
+    100% {
+        top: -10%;
+        left: -10%;
+    }
+}
+
+/* =========================================
+   Style 2 Specific CSS (Formerly 2.css)
+   ========================================= */
+
+.style-2 .btn {
+    text-decoration: none;
+    display: inline-flex;
+    /* Changed to inline-flex for easier centering */
+    justify-content: center;
+    align-items: center;
+    width: 92px;
+    height: 92px;
+    border-radius: 50%;
+    margin: 8px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+    /* Resetting potential conflicts */
+    background: transparent;
+    box-shadow: none;
+}
+
+.style-2 .btn i {
+    line-height: 92px;
+    /* Fallback, though flex handles alignment */
+    font-size: 35px;
+    transition: ease-in 140ms;
+}
+
+.style-2 .btn::before {
+    content: "";
+    position: absolute;
+    width: 92px;
+    height: 92px;
+    background: linear-gradient(45deg, #00a8ff, #1dd1a1);
+    z-index: -1;
+    transition: ease-in 400ms;
+    border-radius: 50%;
+    top: 0;
+    left: 0;
+}
+
+.style-2 .btn:hover::before {
+    transform: scale(0);
+}
+
+.style-2 .btn:hover i {
+    background: linear-gradient(45deg, #00a8ff, #1dd1a1);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    transform: scale(2.0);
+}
